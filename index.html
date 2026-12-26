@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepforge</title>
+<meta name="description" content="A roguelike about a smith, a hammer and everything that can be smashed with it.">
+<link rel="icon" href="icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #120E20; color: #F6E9CF; font: 700 18px/1.5 system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+  #wait { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; background: #120E20; transition: opacity .5s; }
+  #wait img { width: 128px; height: 128px; }
+  #track { width: min(420px, 80vw); height: 18px; border: 4px solid #F6E9CF; }
+  #bar { height: 100%; width: 0; background: #FFB02E; }
+  #keys { opacity: .75; font-weight: 500; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="wait">
+  <img src="icon.png" alt="">
+  <div id="word" role="status">Heating the forge</div>
+  <div id="track"><div id="bar"></div></div>
+  <div id="keys">WASD to move, mouse to look, click to swing, hold to charge, Space to dodge, Tab for upgrades and map</div>
+</div>
+<script src="Build/f7cb3acbff905d0dd7534352cea62ae6.loader.js"></script>
+<script>
+  const canvas = document.getElementById("unity-canvas"), wait = document.getElementById("wait"), word = document.getElementById("word");
+  canvas.addEventListener("contextmenu", e => e.preventDefault());
+  // A browser may refuse the mouse, for one just after Escape. Unity would stop the page with an error box; the game simply asks again at the next click.
+  const ask = canvas.requestPointerLock;
+  if (ask) canvas.requestPointerLock = (...how) => Promise.resolve(ask.apply(canvas, how)).catch(() => {});
+  const config = {
+    dataUrl: "Build/594ff9cb8d8bb15d3338c1ec4a3f73f8.data.unityweb",
+    frameworkUrl: "Build/665fdf5b43e43b2d0db855fab9a56aa6.framework.js.unityweb",
+    codeUrl: "Build/723297e25faeab431f73d87e819dbc8c.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "DefaultCompany",
+    productName: "Deepforge",
+    productVersion: "0.1.0",
+    // Saves are kept in the browser as soon as they are written.
+    autoSyncPersistentDataPath: true,
+    // Sharp enough, and never more than about 1200 lines.
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, Math.max(1, 1200 / window.innerHeight)),
+  };
+  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) word.textContent = "Deepforge needs a keyboard and mouse. Please open it on a computer.";
+  else createUnityInstance(canvas, config, p => { document.getElementById("bar").style.width = 100 * p + "%"; })
+    .then(game => { window.game = game; wait.style.opacity = 0; setTimeout(() => wait.remove(), 500); canvas.focus(); })
+    .catch(e => { word.textContent = "It could not start: " + e; });
+</script>
+</body>
+</html>
