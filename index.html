@@ -24,7 +24,7 @@
   <div id="track"><div id="bar"></div></div>
   <div id="keys">WASD to move, mouse to look, click to swing, hold to charge, Space to dodge, Tab for upgrades and map</div>
 </div>
-<script src="Build/fe117a8b99f0dc7389dcf82ced420a0c.loader.js"></script>
+<script src="Build/ba22acc27a8d58925faa51c6aa16a8ba.loader.js"></script>
 <script>
   const canvas = document.getElementById("unity-canvas"), wait = document.getElementById("wait"), word = document.getElementById("word");
   canvas.addEventListener("contextmenu", e => e.preventDefault());
@@ -32,9 +32,9 @@
   const ask = canvas.requestPointerLock;
   if (ask) canvas.requestPointerLock = (...how) => Promise.resolve(ask.apply(canvas, how)).catch(() => {});
   const config = {
-    dataUrl: "Build/384e972c31ed74ad045774dbbb89ba68.data.unityweb",
+    dataUrl: "Build/5c523f1052b46824393540fccbfda101.data.unityweb",
     frameworkUrl: "Build/665fdf5b43e43b2d0db855fab9a56aa6.framework.js.unityweb",
-    codeUrl: "Build/f28ff162df286c99a80a64a7d2d92a2e.wasm.unityweb",
+    codeUrl: "Build/36bfaef25aa14f189beacff616270390.wasm.unityweb",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
     productName: "Deepforge",
